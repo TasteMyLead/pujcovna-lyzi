@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Půjčovna lyží – prototyp</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Půjčovna lyží <span class="muted">prototyp Ú6</span></div>
+    <div class="clock">
+      Čas v aplikaci: <b id="clock"></b>
+      <button class="small" data-act="time" data-min="60" title="Simulace času pro test upomínky a zpoždění">+1 h</button>
+      <button class="small" data-act="time" data-min="1440">+1 den</button>
+      <button class="small ghost" data-act="time" data-min="0">reset času</button>
+    </div>
+    <div id="user"></div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="app"></main>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

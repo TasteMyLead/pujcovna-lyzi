@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="Definitions_0bh29v1" name="Sazebník poškození" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_0of447j" name="Poplatek za poškození vybavení">
+    <decisionTable id="DecisionTable_0w1ph29" hitPolicy="FIRST">
+      <input id="Input_1" label="Poškození zaznamenáno při výdeji">
+        <inputExpression id="InputExpression_1" typeRef="boolean">
+          <text>zaznamenanoPriVydeji</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_02qbgf3" label="Typ nového poškození">
+        <inputExpression id="LiteralExpression_16hf63f" typeRef="string">
+          <text>typPoskozeni</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1469l9c">
+          <text>&quot;žádné&quot;,&quot;povrchové škrábance&quot;,&quot;hloubkový škrábanec skluznice&quot;,&quot;poškozená hrana&quot;,&quot;poškozené vázání&quot;,&quot;zlomená lyže / delaminace&quot;</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_06ycpv1" label="Rozsah poškození (cm)">
+        <inputExpression id="LiteralExpression_1zgklv9" typeRef="number">
+          <text>rozsahCm</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Kategorie" name="kategorie" typeRef="string" />
+      <output id="OutputClause_1mcb0nq" label="Poplatek (Kč)" name="poplatek" typeRef="number" />
+      <output id="OutputClause_13alhfd" label="Posouzení vedoucím" name="posouzeniVedoucim" typeRef="boolean" />
+      <rule id="DecisionRule_182ray6">
+        <description>Poškození bylo zaznamenáno na fotce při výdeji – zákazník neplatí.</description>
+        <inputEntry id="UnaryTests_1yixlcv">
+          <text>true</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_042jiyy">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vvb3s5">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1x5ean4">
+          <text>&quot;Původní poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qne52q">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nrjq0j">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0lqxdyw">
+        <inputEntry id="UnaryTests_1hufjva">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0lyljuc">
+          <text>&quot;žádné&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mpiyz4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0z0kv4v">
+          <text>&quot;Bez poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1s9oohn">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_196ljwz">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0h453ax">
+        <description>Dřívější „drobné škrábance“ – zaznamená se, neúčtuje se.</description>
+        <inputEntry id="UnaryTests_0ycwmz9">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1bzlxhi">
+          <text>&quot;povrchové škrábance&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0dll1gu">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0sk9ddw">
+          <text>&quot;Běžné opotřebení&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0r96k1k">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03lid28">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0aaflxu">
+        <description>Oprava skluznice voskem/P-texem.</description>
+        <inputEntry id="UnaryTests_04nrt0n">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ly4am3">
+          <text>&quot;hloubkový škrábanec skluznice&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_15f1y9w">
+          <text>&lt;= 10</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0jked3a">
+          <text>&quot;Drobné poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0y90l24">
+          <text>300</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1gjm7gt">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_13gfrli">
+        <inputEntry id="UnaryTests_0zwvn49">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_02ook33">
+          <text>&quot;hloubkový škrábanec skluznice&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1z83si9">
+          <text>&gt; 10</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_060pmfp">
+          <text>&quot;Střední poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1lwd3rp">
+          <text>600</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nvz7ix">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_11erj65">
+        <inputEntry id="UnaryTests_1tqmsmx">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1v4as70">
+          <text>&quot;poškozená hrana&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1hbuq3c">
+          <text>&lt;= 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1n26v4l">
+          <text>&quot;Drobné poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07a2f0k">
+          <text>400</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_10j4fre">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0frbjdf">
+        <inputEntry id="UnaryTests_0j5mlnz">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_016sz9g">
+          <text>&quot;poškozená hrana&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qbecxp">
+          <text>&gt; 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1sl891l">
+          <text>&quot;Střední poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0d470mc">
+          <text>900</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0p84t6q">
+          <text>false</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1yfhzn6">
+        <description>Poplatek stanoví vedoucí podle ceny opravy.</description>
+        <inputEntry id="UnaryTests_0b8inw5">
+          <text>false</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0n5cmxw">
+          <text>&quot;poškozené vázání&quot;,&quot;zlomená lyže / delaminace&quot;</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_14m185r">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1f8jdnp">
+          <text>&quot;Vážné poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06hgoq9">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00stcte">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1it4q80">
+        <description>Pojistka: cokoli, co sazebník nepokrývá, jde k vedoucímu.</description>
+        <inputEntry id="UnaryTests_0tm7pw1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0v3vvc5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11cs2o4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1qnp157">
+          <text>&quot;Nezařazené poškození&quot;</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1shleof">
+          <text>null</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ovexvv">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_0bdgrsb">
+      <dmndi:DMNShape id="DMNShape_1b0fchf" dmnElementRef="Decision_0of447j">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
